@@ -1,0 +1,23 @@
+name: Instant relay
+on:
+  push:
+    branches: [main]
+    paths: [broadcast.json]
+  workflow_dispatch:
+    inputs:
+      test_topic:
+        description: "Test only: a random lsw-test-… channel"
+        required: true
+permissions:
+  contents: read
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node .github/relay.mjs
+        env:
+          TEST_TOPIC: ${{ inputs.test_topic }}
